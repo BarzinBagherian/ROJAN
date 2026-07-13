@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+         <meta charset="UTF-8">
+         <meta name="viewport" content="width=device-width, initial-scale=1.0">
+         <link rel="icon" href="../../CSS/SVGs/LandingPage.ico">
+         <link rel="stylesheet" href="../../CSS/Full-File-Css-Styles.css">
+         <title>Rojan Gallery</title>
+</head>
+
+<body id="app">
+
+
+         <header class="g-header-section w-full h-[95vh] relative shadow-default">
+                  <section :style="headerSectionHeight"
+                           class="header-bar-section h-[8vh] w-full transition-200 absolute top-0 right-0 sticky backdrop-blur-[50px] flex flex-row items-center justify-end">
+                           <div class="g-menubar w-[3.5rem] h-full flex items-center p-2 mr-3">
+                                    <img src="../../CSS/SVGs/Menu-9B8EC7.svg" alt="Menu"
+                                             class="w-full hover:scale-[0.95] transition-200 active:translate-x-[-20px]"
+                                             v-on:click="showMenuNav">
+                           </div>
+                           <div class="g-menubar-side w-[3.5rem] h-full flex items-center p-2 ml-3 fixed left-0">
+                                    <img src="../../CSS/SVGs/Menu-B4D3D9.svg" alt="Menu"
+                                             class="w-full hover:scale-[0.95] transition-200 active:translate-x-[20px]"
+                                             v-on:click="showMenuAside">
+                           </div>
+                  </section>
+         </header>
+         <main
+                  class="g-main-container w-full h-auto min-h-[80vh] bg-red-500 mt-[-1rem] pt-[5rem] bg-linear-to-br from-[#9B8EC7] to-[#B4D3D9]">
+                  <section class="web-page-information w-full h-[20vh] flex flex-row items-center justify-center">
+                           <ul
+                                    class="g-information-list w-full h-full bg-[#BDA6CE] shadow-default flex flex-row items-center justify-center gap-4">
+                                    <li class="w-[20%] h-full flex flex-col" v-for="item in galleryViewList">
+                                             <h4
+                                                      class="g-info-title w-full h-[60%] font-[400] OMRTP flex items-end justify-center text-[3rem] text-[#F2EAE0] text-shadow-normal">
+                                                      {{item.title}}
+                                             </h4>
+                                             <h3
+                                                      class="g-information-value flex-row flex items-center gap-1 font-frank font-[500] justify-center w-full mt-[-1.5rem] h-[40%] text-shadow-normal text-[2.6rem] text-[#F2EAE0]">
+                                                      {{item.value}}<span class="DD" v-if="item.isMore">+</span>
+                                             </h3>
+                                    </li>
+                           </ul>
+                  </section>
+
+                  <nav class="g-navbar-section transition-200 rounded-bl-[1rem] shadow-default backdrop-blur-[60px] rounded-tl-[1rem] w-[4rem] h-[50vh] bg-[#6668] fixed right-0 top-[25vh]"
+                           :style="translateNav">
+                  </nav>
+
+                  <aside class="g-aside-section w-[40vw] h-[100vh] shadow-reverse fixed top-0 rounded-tr-[1rem] rounded-br-[1rem] left-0 transition-200 bg-rose-400"
+                           :style="asideTranslate">
+
+                  </aside>
+                  <div class=" w-[61vw] h-[100vh] absolute top-0 right-0 transition-200" v-on:click="closeMenuAside"
+                           :style="asideShadowBoxTranslate">
+                  </div>
+         </main>
+         <footer class="g-footer-section pb-2 w-full h-auto pl-2 fixed bottom-0 right-0">
+                  <h5 class="g-footer-text security text-[#F2EAE0] text-shadow-normal hover:text-[#B4D3D9] transition-200 active:text-[#9B8EC7]"
+                           style="z-index: 999;">
+                           Privacy &
+                           Black line</h5>
+         </footer>
+
+         <script src="../../Js/Tailwind.js/Tailwind.js"></script>
+         <script src="../../Js/Vue.js/Vue.js"></script>
+         <script>
+                  const app = Vue.createApp({
+                           data() {
+                                    return {
+                                             galleryViewList: [
+                                                      { title: "View", value: "99", isMore: true },
+                                                      { title: "Active users", value: "365", isMore: false },
+                                                      { title: "Photo", value: "999", isMore: true },
+                                                      { title: "Artist", value: "56", isMore: false }
+                                             ],
+                                             translateNav: "transform: translateX(5rem)",
+                                             sessionNavMenuChanges: 0,
+                                             asideTranslate: "transform: translateX(-41vw)",
+                                             sessionAsideMenuChanges: 0,
+                                             asideShadowBoxTranslate: "transform: translateX(-99vw)",
+                                             headerSectionHeight: "transform: translateY(0)",
+                                             isSideNavOpen: false,
+                                             navHaveClosedByAside: false
+                                    }
+                           }, methods: {
+                                    showMenuNav() {
+                                             if (this.sessionNavMenuChanges % 2 == 0) {
+                                                      this.translateNav = "transform: translateX(0)";
+                                                      this.sessionNavMenuChanges++;
+                                                      this.isSideNavOpen = true;
+
+                                             } else {
+                                                      this.translateNav = "transform: translateX(5rem)";
+                                                      this.sessionNavMenuChanges++;
+                                                      this.isSideNavOpen = false;
+                                             }
+                                    },
+                                    showMenuAside() {
+                                             if (this.sessionAsideMenuChanges % 2 == 0) {
+                                                      this.asideTranslate = "transform: translateX(-1vw)";
+                                                      this.sessionAsideMenuChanges++;
+                                                      this.asideShadowBoxTranslate = "transform: translateX(0)";
+                                                      this.headerSectionHeight = "transform: translateY(-8vh)";
+                                                      if (this.isSideNavOpen) {
+                                                               this.showMenuNav();
+                                                               this.navHaveClosedByAside = true;
+                                                      }
+                                             } else {
+                                                      this.asideTranslate = "transform: translateX(-41vw)";
+                                                      this.sessionAsideMenuChanges++;
+                                                      this.asideShadowBoxTranslate = "transform: translateX(-99vw)";
+                                                      this.headerSectionHeight = "transform: translateY(0)";
+                                                      if (this.navHaveClosedByAside) {
+                                                               this.showMenuNav();
+                                                               this.navHaveClosedByAside = false;
+                                                      }
+                                             }
+                                    },
+                                    closeMenuAside() {
+                                             this.asideTranslate = "transform: translateX(-41vw)";
+                                             this.asideShadowBoxTranslate = "transform: translateX(-100vw)";
+                                             this.sessionAsideMenuChanges++;
+                                             this.headerSectionHeight = "transform: translateY(0)";
+                                    }
+                           }
+                  })
+
+                  app.mount("#app");
+         </script>
+</body>
+
+</html>

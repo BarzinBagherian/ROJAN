@@ -16,6 +16,18 @@
 
 /* Others */
 
+.OMRTP {
+         font-family: Outline-MRT-P;
+}
+
+.FMRTP {
+         font-family: Fill-MRT-P;
+}
+
+.DD {
+         font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+}
+
 .landing-body-container {
          background: linear-gradient(to top, #3337, #0007), url("Pictures/Desktop-Background.jpg");
          background-size: cover;
@@ -34,9 +46,32 @@
          box-shadow: -3px 3px 5px #000;
 }
 
+.shadow-reverse {
+         box-shadow: 3px 3px 5px #000;
+}
+
 .hover-shadow:hover {
          box-shadow: -7px 7px 9px #000;
 
+}
+
+.g-header-section {
+         background: linear-gradient(to bottom, #0006, #9b8ec788), url("Pictures/gallery-header-background-2.jpg");
+         background-size: cover;
+         background-repeat: no-repeat;
+         border-bottom-left-radius: 1rem;
+         border-bottom-right-radius: 1rem;
+}
+
+#app::-webkit-scrollbar {
+         width: 0.4rem;
+         background: linear-gradient(to top right, #9B8EC7, #B4D3D9);
+         position: absolute;
+}
+
+#app::-webkit-scrollbar-thumb {
+         background: #BDA6CE;
+         box-shadow: 0px 0px 5px #000;
 }
 
 
