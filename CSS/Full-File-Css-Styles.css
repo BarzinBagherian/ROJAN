@@ -176,6 +176,86 @@
          font-family: Verdana, Geneva, Tahoma, sans-serif;
 }
 
+.information-value-text {
+         font-size: 2.6vw;
+         margin-top: -1.5rem;
+}
+
+.information-title-text {
+         font-size: 3vw;
+}
+
+.iformation-items-list {
+         flex-direction: row;
+         height: 20vh;
+}
+
+.information-item {
+         width: 25%;
+}
+
+.g-aside-section {
+         width: 20vw;
+}
+
+.g-navbar-section {
+         width: 4rem;
+         height: 50vh;
+         right: 0;
+         top: 25vh;
+         border-bottom-left-radius: 1rem;
+         border-top-left-radius: 1rem;
+}
+
+.g-footer-section {
+         position: fixed;
+         bottom: 0;
+}
+
+#closeNav {
+         transform: translateX(100%);
+}
+
+#openNav {
+         transform: translateX(0);
+}
+
+.line-bet-h4-h3 {
+         display: none;
+}
+
+.g-aside-header-hr {
+         border-radius: 2rem;
+         border: 0.5px solid transparent;
+         border-image: linear-gradient(to right, #f2eae008, #b4d3d9b1, #BDA6CE, #b4d3d9b1, #f2eae008) 1;
+}
+
+.g-aside-list {
+         overflow-y: scroll;
+}
+
+.g-aside-list::-webkit-scrollbar {
+         width: 0.4rem;
+         background-color: #9B8EC7;
+         position: absolute;
+}
+
+.g-aside-list::-webkit-scrollbar-thumb {
+         background: #BDA6CE;
+         box-shadow: 0px 0px 5px #000;
+}
+
+.g-aside-options-list {
+         mask-image: linear-gradient(to bottom, transparent 0%, black 8%, black 90%, transparent 100%);
+         -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 8%, black 90%, transparent 100%);
+         overflow-y: auto;
+         scrollbar-width: none;
+}
+
+.g-aside-options-list::-webkit-scrollbar {
+         display: none;
+}
+
 @media only screen and (max-width : 1100px) {
          .optionbar-landing {
                   width: 100% !important;
@@ -205,9 +285,17 @@
                   transform: translateX(100%);
          }
 
+         .g-header-section {
+                  background: linear-gradient(to bottom, #0006, #9b8ec788), url("Pictures/gallery-header-background.jpg");
+                  background-size: cover;
+                  background-repeat: no-repeat;
+                  border-bottom-left-radius: 1rem;
+                  border-bottom-right-radius: 1rem;
+         }
+
 }
 
-@media only screen and (max-width:800px) {
+@media only screen and (max-width:900px) {
          .landing-body-container {
                   background: linear-gradient(to top, #3337, #0007), url("Pictures/Phone-Background.jpg");
          }
@@ -220,6 +308,11 @@
                   display: flex;
          }
 
+         .g-header-section {
+                  background: linear-gradient(to bottom, #0006, #9b8ec788), url("Pictures/Phone-g-page.jpg");
+                  background-position: 35%;
+         }
+
 }
 
 @media only screen and (max-width: 600px) {
@@ -228,4 +321,67 @@
                   height: 120%;
                   top: -10%;
          }
+
+         .information-value-text {
+                  font-size: 5vw;
+                  margin: 0;
+         }
+
+         .information-title-text {
+                  font-size: 8vw;
+         }
+
+         .iformation-items-list {
+                  flex-direction: column;
+                  height: auto;
+                  padding: 2vw;
+         }
+
+         .information-item {
+                  width: 100%;
+         }
+
+         .g-aside-section {
+                  width: 60vw;
+         }
+
+         .g-navbar-section {
+                  width: 90%;
+                  height: 8vh;
+                  right: 5%;
+                  top: auto;
+                  bottom: 0px;
+                  border-radius: 0;
+                  border-top-right-radius: 1rem;
+                  border-top-left-radius: 1rem;
+                  z-index: 100;
+         }
+
+         .g-footer-section {
+                  position: fixed;
+                  bottom: 1vh;
+                  left: 1vh;
+                  z-index: 1;
+         }
+
+
+         #closeNav {
+                  transform: translateY(100%);
+         }
+
+         #openNav {
+                  transform: translateY(0);
+         }
+
+         .line-bet-h4-h3 {
+                  display: flex;
+                  width: 50%;
+                  margin-left: 25%;
+                  margin-top: 2vh;
+                  margin-bottom: 2vh;
+                  border-radius: 2rem;
+                  border: 0.5px solid transparent;
+                  border-image: linear-gradient(to right, #bda6ce3c, #a45ed6, #bda6ce3c) 1;
+         }
+
 }

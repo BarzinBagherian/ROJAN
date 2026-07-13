@@ -13,7 +13,7 @@
 
 
          <header class="g-header-section w-full h-[95vh] relative shadow-default">
-                  <section :style="headerSectionHeight"
+                  <section
                            class="header-bar-section h-[8vh] w-full transition-200 absolute top-0 right-0 sticky backdrop-blur-[50px] flex flex-row items-center justify-end">
                            <div class="g-menubar w-[3.5rem] h-full flex items-center p-2 mr-3">
                                     <img src="../../CSS/SVGs/Menu-9B8EC7.svg" alt="Menu"
@@ -28,41 +28,110 @@
                   </section>
          </header>
          <main
-                  class="g-main-container w-full h-auto min-h-[80vh] bg-red-500 mt-[-1rem] pt-[5rem] bg-linear-to-br from-[#9B8EC7] to-[#B4D3D9]">
-                  <section class="web-page-information w-full h-[20vh] flex flex-row items-center justify-center">
+                  class="g-main-container w-full h-auto min-h-[80vh] mt-[-1rem] pt-[5rem] bg-linear-to-br from-[#9B8EC7] to-[#B4D3D9] relative">
+                  <section class="web-page-information w-full h-auto flex flex-row items-center justify-center">
                            <ul
-                                    class="g-information-list w-full h-full bg-[#BDA6CE] shadow-default flex flex-row items-center justify-center gap-4">
-                                    <li class="w-[20%] h-full flex flex-col" v-for="item in galleryViewList">
+                                    class="g-information-list w-full  bg-[#BDA6CE] shadow-default flex iformation-items-list items-center justify-center gap-4">
+
+                                    <li class="information-item h-full flex flex-col "
+                                             v-for="(item, index) in galleryViewList">
                                              <h4
-                                                      class="g-info-title w-full h-[60%] font-[400] OMRTP flex items-end justify-center text-[3rem] text-[#F2EAE0] text-shadow-normal">
+                                                      class="g-info-title w-full h-[60%] font-[400] OMRTP flex items-end justify-center text-[#F2EAE0] text-shadow-normal information-title-text">
                                                       {{item.title}}
                                              </h4>
                                              <h3
-                                                      class="g-information-value flex-row flex items-center gap-1 font-frank font-[500] justify-center w-full mt-[-1.5rem] h-[40%] text-shadow-normal text-[2.6rem] text-[#F2EAE0]">
+                                                      class="g-information-value flex-row flex items-center gap-1 font-frank font-[500] justify-center w-full h-[40%] information-value-text text-shadow-normal text-[2.6vw] text-[#F2EAE0]">
                                                       {{item.value}}<span class="DD" v-if="item.isMore">+</span>
                                              </h3>
+                                             <hr class="line-bet-h4-h3" v-if="index < galleryViewList.length - 1">
                                     </li>
                            </ul>
                   </section>
 
-                  <nav class="g-navbar-section transition-200 rounded-bl-[1rem] shadow-default backdrop-blur-[60px] rounded-tl-[1rem] w-[4rem] h-[50vh] bg-[#6668] fixed right-0 top-[25vh]"
-                           :style="translateNav">
+                  <nav class="g-navbar-section transition-200 shadow-default backdrop-blur-[15px] bg-[#B4D3D964] fixed "
+                           :id="translateNav">
                   </nav>
 
-                  <aside class="g-aside-section w-[40vw] h-[100vh] shadow-reverse fixed top-0 rounded-tr-[1rem] rounded-br-[1rem] left-0 transition-200 bg-rose-400"
+                  <aside class="g-aside-section h-[92vh] shadow-reverse fixed bottom-0 flex items-center justify-start flex-col rounded-tr-[1rem] rounded-br-[1rem] left-0 transition-200 bg-[#9B8EC7]"
                            :style="asideTranslate">
+                           <div class="g-aside-back-accountimg-section w-full relative right-0 w-full h-[3rem]">
+                                    <img src="../../CSS/SVGs/Back-F2EAE0.svg" alt="Back"
+                                             class="w-[3rem] absolute right-2 top-2 hover:scale-[0.95] transition-200 active:rotate-360"
+                                             v-on:click="showMenuAside">
+                           </div>
+                           <hr class="g-aside-header-hr w-[80%] mt-5 mb-3">
+                           <div class="g-aside-options-list w-full rounded-[1rem]" style="height: calc(82vh - 3rem);">
+                                    <ul class="g-aside-list w-full h-full pt-6 pb-6">
+                                             <li
+                                                      class="w-[90%] h-[8vh] flex items-center justify-center p-2 bg-linear-to-bl from-[#BDA6CE] to-[#9B8EC7] rounded-[0.8rem] mb-6 ml-[5%] shadow-default hover:scale-[0.95] active:from-[#BDA6CE] active:to-[#BDA6CE] transition-200">
+                                                      <img src="../../CSS/SVGs/Login-B4D3D9.svg" alt="Loading..."
+                                                               class="g-aside-item-icon h-[60%] flex items-center justify-center">
+                                                      <h4
+                                                               class="h-[60%] text-[110%] text-[#B4D3D9] flex items-center justify-center font-frank font-[600] pl-4">
+                                                               Signin OR Login
+                                                      </h4>
+                                             </li>
+                                             <li
+                                                      class="w-[90%] h-[8vh] flex items-center justify-center p-2 bg-linear-to-bl from-[#BDA6CE] to-[#9B8EC7] rounded-[0.8rem] mb-6 ml-[5%] shadow-default hover:scale-[0.95] active:from-[#BDA6CE] active:to-[#BDA6CE] transition-200">
+                                                      <img src="../../CSS/SVGs/Dashboard-B4D3D9.svg" alt="Loading..."
+                                                               class="g-aside-item-icon h-[60%] flex items-center justify-center">
+                                                      <h4
+                                                               class="h-[60%] text-[110%] text-[#B4D3D9] flex items-center justify-center font-frank font-[600] pl-4">
+                                                               dashboard
+                                                      </h4>
+                                             </li>
+                                             <li
+                                                      class="w-[90%] h-[8vh] flex items-center justify-center p-2 bg-linear-to-bl from-[#BDA6CE] to-[#9B8EC7] rounded-[0.8rem] mb-6 ml-[5%] shadow-default hover:scale-[0.95] active:from-[#BDA6CE] active:to-[#BDA6CE] transition-200">
+                                                      <img src="../../CSS/SVGs/Date-B4D3D9.svg" alt="Loading..."
+                                                               class="g-aside-item-icon h-[60%] flex items-center justify-center">
+                                                      <h4
+                                                               class="h-[60%] text-[110%] text-[#B4D3D9] flex items-center justify-center font-frank font-[600] pl-4">
+                                                               Date
+                                                      </h4>
+                                             </li>
+                                             <li
+                                                      class="w-[90%] h-[8vh] flex items-center justify-center p-2 bg-linear-to-bl from-[#BDA6CE] to-[#9B8EC7] rounded-[0.8rem] mb-6 ml-[5%] shadow-default hover:scale-[0.95] active:from-[#BDA6CE] active:to-[#BDA6CE] transition-200">
+                                                      <img src="../../CSS/SVGs/Filter-B4D3D9.svg" alt="Loading..."
+                                                               class="g-aside-item-icon h-[60%] flex items-center justify-center">
+                                                      <h4
+                                                               class="h-[60%] text-[110%] text-[#B4D3D9] flex items-center justify-center font-frank font-[600] pl-4">
+                                                               Filter
+                                                      </h4>
+                                             </li>
+                                             <li
+                                                      class="w-[90%] h-[8vh] flex items-center justify-center p-2 bg-linear-to-bl from-[#BDA6CE] to-[#9B8EC7] rounded-[0.8rem] mb-6 ml-[5%] shadow-default hover:scale-[0.95] active:from-[#BDA6CE] active:to-[#BDA6CE] transition-200">
+                                                      <img src="../../CSS/SVGs/Artist-B4D3D9.svg" alt="Loading..."
+                                                               class="g-aside-item-icon h-[60%] flex items-center justify-center">
+                                                      <h4
+                                                               class="h-[60%] text-[110%] text-[#B4D3D9] flex items-center justify-center font-frank font-[600] pl-4">
+                                                               Artists
+                                                      </h4>
+                                             </li>
+                                             <li
+                                                      class="w-[90%] h-[8vh] flex items-center justify-center p-2 bg-linear-to-bl from-[#BDA6CE] to-[#9B8EC7] rounded-[0.8rem] mb-6 ml-[5%] shadow-default hover:scale-[0.95] active:from-[#BDA6CE] active:to-[#BDA6CE] transition-200">
+                                                      <img src="../../CSS/SVGs/About-us-B4D3D9.svg" alt="Loading..."
+                                                               class="g-aside-item-icon h-[60%] flex items-center justify-center">
+                                                      <h4
+                                                               class="h-[60%] text-[110%] text-[#B4D3D9] flex items-center justify-center font-frank font-[600] pl-4">
+                                                               About us
+                                                      </h4>
+                                             </li>
+                                             <li
+                                                      class="w-[90%] h-[8vh] flex items-center justify-center p-2 bg-linear-to-bl from-[#BDA6CE] to-[#9B8EC7] rounded-[0.8rem] mb-6 ml-[5%] shadow-default hover:scale-[0.95] active:from-[#BDA6CE] active:to-[#BDA6CE] transition-200">
+                                                      <img src="../../CSS/SVGs/Privacy-B4D3D9.svg" alt="Loading..."
+                                                               class="g-aside-item-icon h-[60%] flex items-center justify-center">
+                                                      <h4
+                                                               class="h-[60%] text-[110%] text-[#B4D3D9] flex items-center justify-center font-frank font-[600] pl-4">
+                                                               Privacy & Black line
+                                                      </h4>
+                                             </li>
 
+                                    </ul>
+                           </div>
                   </aside>
-                  <div class=" w-[61vw] h-[100vh] absolute top-0 right-0 transition-200" v-on:click="closeMenuAside"
-                           :style="asideShadowBoxTranslate">
-                  </div>
+
          </main>
-         <footer class="g-footer-section pb-2 w-full h-auto pl-2 fixed bottom-0 right-0">
-                  <h5 class="g-footer-text security text-[#F2EAE0] text-shadow-normal hover:text-[#B4D3D9] transition-200 active:text-[#9B8EC7]"
-                           style="z-index: 999;">
-                           Privacy &
-                           Black line</h5>
-         </footer>
+
 
          <script src="../../Js/Tailwind.js/Tailwind.js"></script>
          <script src="../../Js/Vue.js/Vue.js"></script>
@@ -76,43 +145,45 @@
                                                       { title: "Photo", value: "999", isMore: true },
                                                       { title: "Artist", value: "56", isMore: false }
                                              ],
-                                             translateNav: "transform: translateX(5rem)",
+                                             translateNav: "openNav",
                                              sessionNavMenuChanges: 0,
-                                             asideTranslate: "transform: translateX(-41vw)",
+                                             asideTranslate: "transform: translateX(-110%)",
                                              sessionAsideMenuChanges: 0,
-                                             asideShadowBoxTranslate: "transform: translateX(-99vw)",
                                              headerSectionHeight: "transform: translateY(0)",
-                                             isSideNavOpen: false,
-                                             navHaveClosedByAside: false
+                                             isSideNavOpen: true,
+                                             navHaveClosedByAside: false,
+                                             isAsideOpen: false
                                     }
                            }, methods: {
                                     showMenuNav() {
-                                             if (this.sessionNavMenuChanges % 2 == 0) {
-                                                      this.translateNav = "transform: translateX(0)";
-                                                      this.sessionNavMenuChanges++;
-                                                      this.isSideNavOpen = true;
 
-                                             } else {
-                                                      this.translateNav = "transform: translateX(5rem)";
-                                                      this.sessionNavMenuChanges++;
-                                                      this.isSideNavOpen = false;
+                                             if (!this.isAsideOpen) {
+                                                      if (this.sessionNavMenuChanges % 2 != 0) {
+                                                               this.translateNav = "openNav";
+                                                               this.sessionNavMenuChanges++;
+                                                               this.isSideNavOpen = true;
+
+                                                      } else {
+                                                               this.translateNav = "closeNav";
+                                                               this.sessionNavMenuChanges++;
+                                                               this.isSideNavOpen = false;
+                                                      }
                                              }
                                     },
                                     showMenuAside() {
                                              if (this.sessionAsideMenuChanges % 2 == 0) {
-                                                      this.asideTranslate = "transform: translateX(-1vw)";
+                                                      this.asideTranslate = "transform: translateX(0)";
                                                       this.sessionAsideMenuChanges++;
-                                                      this.asideShadowBoxTranslate = "transform: translateX(0)";
-                                                      this.headerSectionHeight = "transform: translateY(-8vh)";
                                                       if (this.isSideNavOpen) {
                                                                this.showMenuNav();
                                                                this.navHaveClosedByAside = true;
+                                                      } else {
+                                                               this.isAsideOpen = true;
                                                       }
                                              } else {
-                                                      this.asideTranslate = "transform: translateX(-41vw)";
+                                                      this.asideTranslate = "transform: translateX(-110%)";
                                                       this.sessionAsideMenuChanges++;
-                                                      this.asideShadowBoxTranslate = "transform: translateX(-99vw)";
-                                                      this.headerSectionHeight = "transform: translateY(0)";
+                                                      this.isAsideOpen = false;
                                                       if (this.navHaveClosedByAside) {
                                                                this.showMenuNav();
                                                                this.navHaveClosedByAside = false;
