@@ -1,0 +1,196 @@
+* {
+         user-select: none !important;
+}
+
+/* Fonts */
+
+@font-face {
+         font-family: Outline-MRT-P;
+         src: url("Fonts/PASHTU\ OUTLINE_MRT.TTF");
+}
+
+@font-face {
+         font-family: Fill-MRT-P;
+         src: url('Fonts/PASHTU\ STAR_MRT.TTF');
+}
+
+/* Others */
+
+.landing-body-container {
+         background: linear-gradient(to top, #3337, #0007), url("Pictures/Desktop-Background.jpg");
+         background-size: cover;
+         background-repeat: no-repeat;
+}
+
+.Title-hub-landing {
+         font-family: Outline-MRT-P;
+}
+
+.transition-200 {
+         transition: all ease 200ms;
+}
+
+.shadow-default {
+         box-shadow: -3px 3px 5px #000;
+}
+
+.hover-shadow:hover {
+         box-shadow: -7px 7px 9px #000;
+
+}
+
+
+@keyframes background-changer {
+         0% {
+                  background-position: 0% 0%;
+         }
+
+         25% {
+                  background-position: 100% 0%;
+         }
+
+         50% {
+                  background-position: 100% 100%;
+         }
+
+         75% {
+                  background-position: 0% 100%;
+         }
+
+         100% {
+                  background-position: 0% 0%;
+         }
+}
+
+.TIT {
+         background: linear-gradient(0deg, #ff573a, #ffaf76);
+         background-size: 200% 200%;
+         animation: background-changer 5s infinite linear;
+}
+
+.font-frank {
+         font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+}
+
+.text-shadow-normal {
+         text-shadow: -2px 2px 5px #000;
+}
+
+.fill-mrt-p {
+         font-family: Fill-MRT-P;
+}
+
+.shadow-left-hover:hover {
+         box-shadow: -4px 2px 2px #999;
+}
+
+.shadow-left-hover:active {
+         box-shadow: -4px 2px 2px #F39E60;
+
+}
+
+.main-container-login {
+         background: linear-gradient(to top, #3337, #0007), url("Pictures/LoginPageBackground.jpg");
+         background-size: cover;
+         background-repeat: no-repeat;
+}
+
+.login-container {
+         width: 50%;
+         height: 80%;
+}
+
+.optionbar-landing {
+         width: 60%;
+}
+
+.mode-icon {
+         padding: 6px;
+}
+
+.Title-hub-landing {
+         flex-direction: row;
+}
+
+.option-button-landing {
+         flex-direction: row;
+}
+
+.landingBTN {
+         width: 15vw;
+}
+
+.footer-landing {
+         display: none;
+}
+
+.input-login-sign {
+         border-color: #222a;
+}
+
+.input-login-sign:hover {
+         border-color: #7C444F;
+}
+
+.input-login-sign:focus {
+         outline: none;
+         border-color: #ff573a;
+}
+
+.font-SANS {
+         font-family: Verdana, Geneva, Tahoma, sans-serif;
+}
+
+@media only screen and (max-width : 1100px) {
+         .optionbar-landing {
+                  width: 100% !important;
+         }
+
+         .Title-hub-landing {
+                  flex-direction: column;
+         }
+
+         .option-button-landing {
+                  flex-direction: column;
+                  background-color: initial !important;
+                  backdrop-filter: none;
+         }
+
+         .landingBTN {
+                  width: 65vw;
+         }
+
+
+         .login-container {
+                  width: 80%;
+                  height: 80%;
+         }
+
+         .transform-right {
+                  transform: translateX(100%);
+         }
+
+}
+
+@media only screen and (max-width:800px) {
+         .landing-body-container {
+                  background: linear-gradient(to top, #3337, #0007), url("Pictures/Phone-Background.jpg");
+         }
+
+         .title-explain-landing {
+                  display: none;
+         }
+
+         .footer-landing {
+                  display: flex;
+         }
+
+}
+
+@media only screen and (max-width: 600px) {
+         .mode-icon {
+                  padding: 0;
+                  height: 120%;
+                  top: -10%;
+         }
+}
