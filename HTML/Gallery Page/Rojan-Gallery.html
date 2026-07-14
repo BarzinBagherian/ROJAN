@@ -4,7 +4,7 @@
 <head>
          <meta charset="UTF-8">
          <meta name="viewport" content="width=device-width, initial-scale=1.0">
-         <link rel="icon" href="../../CSS/SVGs/LandingPage.ico">
+         <link rel="icon" href="../../CSS/SVGs/Icon-SVG.svg">
          <link rel="stylesheet" href="../../CSS/Full-File-Css-Styles.css">
          <title>Rojan Gallery</title>
 </head>
@@ -12,10 +12,10 @@
 <body id="app">
 
 
-         <header class="g-header-section w-full h-[95vh] relative shadow-default">
+         <header class="g-header-section w-full h-[95vh] relative shadow-default flex items-center justify-center">
                   <section
-                           class="header-bar-section h-[8vh] w-full transition-200 absolute top-0 right-0 sticky backdrop-blur-[50px] flex flex-row items-center justify-end">
-                           <div class="g-menubar w-[3.5rem] h-full flex items-center p-2 mr-3">
+                           class="header-bar-section h-[8vh] w-full transition-200 fixed top-0 right-0 backdrop-blur-[50px] flex flex-row items-center justify-center">
+                           <div class="g-menubar w-[3.5rem] h-full flex items-center p-2 mr-3 absolute right-2">
                                     <img src="../../CSS/SVGs/Menu-9B8EC7.svg" alt="Menu"
                                              class="w-full hover:scale-[0.95] transition-200 active:translate-x-[-20px]"
                                              v-on:click="showMenuNav">
@@ -25,10 +25,29 @@
                                              class="w-full hover:scale-[0.95] transition-200 active:translate-x-[20px]"
                                              v-on:click="showMenuAside">
                            </div>
+                           <div class="g-title-section-web-page-name h-full w-auto">
+                                    <h1
+                                             class="g-title-web-page-name text-[3.2rem] h-[8vh] font-[600] flex items-center justify-center gap-2 flex-row">
+                                             <b><strong><span
+                                                                        class="flex items-center justify-center pb-1">ROJAN</span></strong></b>
+                                             <img src="../../CSS/SVGs/Icon-SVG.svg" alt=""
+                                                      class="w-[3rem] h-[3rem] float-left bg-[#F2EAE0] rounded-[50%] p-2">
+                                    </h1>
+                           </div>
+                  </section>
+                  <section class="g-web-page-un-title absolute left-2 pl-2 flex flex-col items-start justify-center">
+                           <h2 class="g-welcome-to text-[2.6rem] flex justify-start pl-5 text-[#B4D3D9] FMRTP">Welcome
+                                    to
+                           </h2>
+                           <h1 class="w-full flex justify-center pl-5 text-[3rem] g-title-web-page-name ">
+                                    <b><strong><span>ROJAN</span></strong></b>
+                           </h1>
+                           <h2 class=" g-gallery-un-title text-[2.6rem] flex justify-end  text-[#B4D3D9] FMRTP">Gallery
+                           </h2>
                   </section>
          </header>
-         <main
-                  class="g-main-container w-full h-auto min-h-[80vh] mt-[-1rem] pt-[5rem] bg-linear-to-br from-[#9B8EC7] to-[#B4D3D9] relative">
+         <main class="g-main-container w-full h-auto min-h-[80vh] mt-[-1rem] pt-[5rem] bg-linear-to-br
+                                    from-[#9B8EC7] to-[#B4D3D9] relative">
                   <section class="web-page-information w-full h-auto flex flex-row items-center justify-center">
                            <ul
                                     class="g-information-list w-full  bg-[#BDA6CE] shadow-default flex iformation-items-list items-center justify-center gap-4">
@@ -129,12 +148,22 @@
                                     </ul>
                            </div>
                   </aside>
-
+                  <article class="g-article-section w-[95%] ml-[2.5%] mt-[3rem] h-full rounded-[0.5rem]">
+                           <ul class="g-gallery-section w-full rounded-[0.5rem] p-4 pt-6 
+             columns-2 md:columns-3 lg:columns-4 gap-4">
+                                    <li v-for="item in imgaeItemsList"
+                                             class="g-gallery-item break-inside-avoid mb-4 rounded-[0.5rem] shadow-default hover:scale-[0.95] hover-shadow transition-200 overflow-hidden">
+                                             <img :src="item.src" alt="Loading..." class="w-full rounded-[0.5rem]">
+                                    </li>
+                           </ul>
+                  </article>
          </main>
 
 
-         <script src="../../Js/Tailwind.js/Tailwind.js"></script>
+         <script src=" ../../Js/Tailwind.js/Tailwind.js">
+         </script>
          <script src="../../Js/Vue.js/Vue.js"></script>
+         <script src="../../Js/zoomLock.js"></script>
          <script>
                   const app = Vue.createApp({
                            data() {
@@ -152,7 +181,21 @@
                                              headerSectionHeight: "transform: translateY(0)",
                                              isSideNavOpen: true,
                                              navHaveClosedByAside: false,
-                                             isAsideOpen: false
+                                             isAsideOpen: false,
+                                             imgaeItemsList: [
+                                                      { name: "Winter", artist: "Rojan", date: "2/2/2000", src: "../../CSS/Pictures/Gallery Items/1.jpg" },
+                                                      { name: "Winter", artist: "Rojan", date: "2/2/2000", src: "../../CSS/Pictures/Gallery Items/2.jpg" },
+                                                      { name: "Winter", artist: "Rojan", date: "2/2/2000", src: "../../CSS/Pictures/Gallery Items/3.jpg" },
+                                                      { name: "Winter", artist: "Rojan", date: "2/2/2000", src: "../../CSS/Pictures/Gallery Items/4.jpg" },
+                                                      { name: "Winter", artist: "Rojan", date: "2/2/2000", src: "../../CSS/Pictures/Gallery Items/5.jpg" },
+                                                      { name: "Winter", artist: "Rojan", date: "2/2/2000", src: "../../CSS/Pictures/Gallery Items/6.jpg" },
+                                                      { name: "Winter", artist: "Rojan", date: "2/2/2000", src: "../../CSS/Pictures/Gallery Items/7.jpg" },
+                                                      { name: "Winter", artist: "Rojan", date: "2/2/2000", src: "../../CSS/Pictures/Gallery Items/8.jpg" },
+                                                      { name: "Winter", artist: "Rojan", date: "2/2/2000", src: "../../CSS/Pictures/Gallery Items/9.jpg" },
+                                                      { name: "Winter", artist: "Rojan", date: "2/2/2000", src: "../../CSS/Pictures/Gallery Items/10.jpg" },
+                                                      { name: "Winter", artist: "Rojan", date: "2/2/2000", src: "../../CSS/Pictures/Gallery Items/11.jpg" },
+                                                      { name: "Winter", artist: "Rojan", date: "2/2/2000", src: "../../CSS/Pictures/Gallery Items/12.jpg" }
+                                             ]
                                     }
                            }, methods: {
                                     showMenuNav() {
