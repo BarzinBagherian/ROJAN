@@ -71,7 +71,7 @@
                            :id="translateNav">
                   </nav>
 
-                  <aside class="g-aside-section h-[92vh] shadow-reverse fixed bottom-0 flex items-center justify-start flex-col rounded-tr-[1rem] rounded-br-[1rem] left-0 transition-200 bg-[#9B8EC7]"
+                  <aside class="g-aside-section h-[92vh] shadow-reverse z-[600] fixed bottom-0 flex items-center justify-start flex-col rounded-tr-[1rem] rounded-br-[1rem] left-0 transition-200 bg-[#9B8EC7]"
                            :style="asideTranslate">
                            <div class="g-aside-back-accountimg-section w-full relative right-0 w-full h-[3rem]">
                                     <img src="../../CSS/SVGs/Back-F2EAE0.svg" alt="Back"
@@ -153,7 +153,45 @@
              columns-2 md:columns-3 lg:columns-4 gap-4">
                                     <li v-for="item in imgaeItemsList"
                                              class="g-gallery-item break-inside-avoid mb-4 rounded-[0.5rem] shadow-default hover:scale-[0.95] hover-shadow transition-200 overflow-hidden">
-                                             <img :src="item.src" alt="Loading..." class="w-full rounded-[0.5rem]">
+                                             <figure class="relative FIGURE">
+                                                      <img :src="item.src" alt="Loading..."
+                                                               class="w-full rounded-[0.5rem]">
+                                                      <figcaption
+                                                               class="absolute flex flex-col top-0 left-0 w-full h-full FIG transition-200">
+                                                               <div
+                                                                        class="g-item-name-artist-name-box z-[150] p-1 flex gap-5 flex-row items-center justify-center">
+                                                                        <h5
+                                                                                 class="text-white FIGCAPTEXT font-[600] font-frank text-shadow-normal">
+                                                                                 Name : {{item.name}}</h5>
+                                                                        <h5
+                                                                                 class="text-white FIGCAPTEXT font-[600] font-frank text-shadow-normal">
+                                                                                 Artist :
+                                                                                 {{item.artist}}</h5>
+                                                                        <img :src="item.artistAvatar" alt="Avatar"
+                                                                                 class="w-[3rem] h-[3rem] rounded-[50%] g-artist-avatar-hovering shadow-default rounded-bl-[0.3rem] border-[1px] border-[#999a] AVT">
+                                                               </div>
+                                                               <div class="download-box-g-item">
+                                                                        <!-- <img src="" alt=""> -->
+                                                               </div>
+                                                               <div
+                                                                        class="g-item-view-date absolute z-[150] bottom-0 h-[20%] w-full flex gap-5 flex-row items-end p-1 justify-start">
+                                                                        <h5
+                                                                                 class="text-white FIGCAPTEXT font-[600] font-frank text-shadow-normal">
+                                                                                 View :
+                                                                                 {{item.view}}</h5>
+                                                                        <h5
+                                                                                 class="text-white FIGCAPTEXT font-[600] font-frank text-shadow-normal">
+                                                                                 Date : {{item.date}}</h5>
+                                                               </div>
+                                                               <div
+                                                                        class="shadow w-full h-[100%] bg-[#000a] absolute top-0 right-0 z-[15]">
+                                                               </div>
+                                                      </figcaption>
+                                                      <img alt="Avatar"
+                                                               class="g-artist-avatar-image w-[2.3rem] h-[2.3rem] rounded-tr-[1rem] absolute bottom-0 left-0 transition-200"
+                                                               :src="item.artistAvatar">
+                                             </figure>
+
                                     </li>
                            </ul>
                   </article>
@@ -183,18 +221,18 @@
                                              navHaveClosedByAside: false,
                                              isAsideOpen: false,
                                              imgaeItemsList: [
-                                                      { name: "Winter", artist: "Rojan", date: "2/2/2000", src: "../../CSS/Pictures/Gallery Items/1.jpg" },
-                                                      { name: "Winter", artist: "Rojan", date: "2/2/2000", src: "../../CSS/Pictures/Gallery Items/2.jpg" },
-                                                      { name: "Winter", artist: "Rojan", date: "2/2/2000", src: "../../CSS/Pictures/Gallery Items/3.jpg" },
-                                                      { name: "Winter", artist: "Rojan", date: "2/2/2000", src: "../../CSS/Pictures/Gallery Items/4.jpg" },
-                                                      { name: "Winter", artist: "Rojan", date: "2/2/2000", src: "../../CSS/Pictures/Gallery Items/5.jpg" },
-                                                      { name: "Winter", artist: "Rojan", date: "2/2/2000", src: "../../CSS/Pictures/Gallery Items/6.jpg" },
-                                                      { name: "Winter", artist: "Rojan", date: "2/2/2000", src: "../../CSS/Pictures/Gallery Items/7.jpg" },
-                                                      { name: "Winter", artist: "Rojan", date: "2/2/2000", src: "../../CSS/Pictures/Gallery Items/8.jpg" },
-                                                      { name: "Winter", artist: "Rojan", date: "2/2/2000", src: "../../CSS/Pictures/Gallery Items/9.jpg" },
-                                                      { name: "Winter", artist: "Rojan", date: "2/2/2000", src: "../../CSS/Pictures/Gallery Items/10.jpg" },
-                                                      { name: "Winter", artist: "Rojan", date: "2/2/2000", src: "../../CSS/Pictures/Gallery Items/11.jpg" },
-                                                      { name: "Winter", artist: "Rojan", date: "2/2/2000", src: "../../CSS/Pictures/Gallery Items/12.jpg" }
+                                                      { name: "Winter", artist: "Rojan", date: "2/2/2000", src: "../../CSS/Pictures/Gallery Items/1.jpg", view: 100, artistAvatar: "../../CSS/Pictures/Gallery Items/1.jpg" },
+                                                      { name: "Winter", artist: "Rojan", date: "2/2/2000", src: "../../CSS/Pictures/Gallery Items/2.jpg", view: 100, artistAvatar: "../../CSS/Pictures/Gallery Items/1.jpg" },
+                                                      { name: "Winter", artist: "Rojan", date: "2/2/2000", src: "../../CSS/Pictures/Gallery Items/3.jpg", view: 100, artistAvatar: "../../CSS/Pictures/Gallery Items/1.jpg" },
+                                                      { name: "Winter", artist: "Rojan", date: "2/2/2000", src: "../../CSS/Pictures/Gallery Items/4.jpg", view: 100, artistAvatar: "../../CSS/Pictures/Gallery Items/1.jpg" },
+                                                      { name: "Winter", artist: "Rojan", date: "2/2/2000", src: "../../CSS/Pictures/Gallery Items/5.jpg", view: 100, artistAvatar: "../../CSS/Pictures/Gallery Items/1.jpg" },
+                                                      { name: "Winter", artist: "Rojan", date: "2/2/2000", src: "../../CSS/Pictures/Gallery Items/6.jpg", view: 100, artistAvatar: "../../CSS/Pictures/Gallery Items/1.jpg" },
+                                                      { name: "Winter", artist: "Rojan", date: "2/2/2000", src: "../../CSS/Pictures/Gallery Items/7.jpg", view: 100, artistAvatar: "../../CSS/Pictures/Gallery Items/1.jpg" },
+                                                      { name: "Winter", artist: "Rojan", date: "2/2/2000", src: "../../CSS/Pictures/Gallery Items/8.jpg", view: 100, artistAvatar: "../../CSS/Pictures/Gallery Items/1.jpg" },
+                                                      { name: "Winter", artist: "Rojan", date: "2/2/2000", src: "../../CSS/Pictures/Gallery Items/9.jpg", view: 100, artistAvatar: "../../CSS/Pictures/Gallery Items/1.jpg" },
+                                                      { name: "Winter", artist: "Rojan", date: "2/2/2000", src: "../../CSS/Pictures/Gallery Items/10.jpg", view: 100, artistAvatar: "../../CSS/Pictures/Gallery Items/1.jpg" },
+                                                      { name: "Winter", artist: "Rojan", date: "2/2/2000", src: "../../CSS/Pictures/Gallery Items/11.jpg", view: 100, artistAvatar: "../../CSS/Pictures/Gallery Items/1.jpg" },
+                                                      { name: "Winter", artist: "Rojan", date: "2/2/2000", src: "../../CSS/Pictures/Gallery Items/12.jpg", view: 100, artistAvatar: "../../CSS/Pictures/Gallery Items/1.jpg" }
                                              ]
                                     }
                            }, methods: {
